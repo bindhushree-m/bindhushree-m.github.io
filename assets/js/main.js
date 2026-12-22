@@ -113,76 +113,6 @@
     $$("main section[id]").forEach(function (s) { spy.observe(s); });
   }
 
-  var reveals = $$(".reveal");
-  if ("IntersectionObserver" in window && !reduced) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (el, i) {
-      el.style.transitionDelay = Math.min((i % 4) * 70, 210) + "ms";
-      io.observe(el);
-    });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("in"); });
-  }
-
-  var typed = $("#typed");
-  var phrases = ["Software Engineer", "RAG & GenAI Builder", "Data & Analytics Engineer", "Product-minded Problem Solver"];
-  if (reduced) {
-    typed.textContent = phrases[0];
-  } else {
-    var p = 0, c = 0, del = false;
-    (function tick() {
-      var word = phrases[p];
-      c += del ? -1 : 1;
-      typed.textContent = word.slice(0, c);
-      var wait = del ? 35 : 80;
-      if (!del && c === word.length) { del = true; wait = 1600; }
-      else if (del && c === 0) { del = false; p = (p + 1) % phrases.length; wait = 350; }
-      setTimeout(tick, wait);
-    })();
-  }
-
-  var photo = $("#photoWrap");
-  if (photo && !reduced && window.matchMedia("(hover: hover)").matches) {
-    photo.parentNode.addEventListener("mousemove", function (e) {
-      var r = photo.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      photo.style.transform = "perspective(900px) rotateY(" + (x * 8) + "deg) rotateX(" + (-y * 8) + "deg)";
-    });
-    photo.parentNode.addEventListener("mouseleave", function () { photo.style.transform = ""; });
-  }
-
-  function countUp(el) {
-    var target = parseInt(el.getAttribute("data-count"), 10);
-    var suffix = el.getAttribute("data-suffix") || "";
-    if (reduced) { el.textContent = target + suffix; return; }
-    var start = null, dur = 1400;
-    function step(t) {
-      if (start === null) start = t;
-      var k = Math.min((t - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (k < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var statsEl = $("#stats");
-  if (statsEl && "IntersectionObserver" in window) {
-    var so = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) {
-        $$("[data-count]", statsEl).forEach(countUp);
-        so.disconnect();
-      }
-    }, { threshold: 0.4 });
-    so.observe(statsEl);
-  } else if (statsEl) {
-    $$("[data-count]", statsEl).forEach(countUp);
-  }
-
   $$(".role-head").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var body = btn.parentNode.querySelector(".role-body");
@@ -284,13 +214,6 @@
     $$(".group").forEach(function (g) {
       var any = $$(".skill", g).some(function (b) { return !b.classList.contains("gone"); });
       g.classList.toggle("gone", !any);
-    });
-  });
-
-  $$(".flip").forEach(function (f) {
-    f.addEventListener("click", function () {
-      var on = f.getAttribute("aria-pressed") === "true";
-      f.setAttribute("aria-pressed", String(!on));
     });
   });
 
