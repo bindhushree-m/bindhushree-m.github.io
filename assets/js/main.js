@@ -14,7 +14,7 @@
       approach: "A multilingual, voice-enabled conversational assistant using LLMs and RAG pipelines to deliver local-language, location-based crop guidance.",
       result: "Winner of the Google Hackathon at Agentic AI Day 2025.",
       stack: ["LLMs", "RAG", "Voice", "Multilingual", "Agentic AI"],
-      code: "https://github.com/bindunayak/AI-Powered-Agri-Assistant-Agentic-AI-Day-2025"
+      code: "https://github.com/bindhushree-m/AI-Powered-Agri-Assistant-Agentic-AI-Day-2025"
     },
     reqintel: {
       kicker: "GenAI | Bosch",
